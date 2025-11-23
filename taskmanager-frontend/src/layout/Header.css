@@ -1,0 +1,120 @@
+/* Header Container */
+.header {
+  background-color: white;
+  border-bottom: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.header-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+}
+
+.header-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+/* Utility Classes */
+.flex {
+  display: flex;
+  align-items: center;
+}
+
+.gap-sm {
+  gap: var(--spacing-sm);
+}
+
+.gap-md {
+  gap: var(--spacing-md);
+}
+
+.gap-lg {
+  gap: var(--spacing-lg);
+}
+
+/* Responsive Header */
+@media (max-width: 768px) {
+  .header-content {
+    padding: 1.25rem 1.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+  }
+  
+  .header-title {
+    font-size: 1.5rem;
+  }
+  
+  .header-content > div:last-child {
+    width: 100%;
+  }
+  
+  .header-content .flex {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  
+  .header-content .button {
+    flex: 1;
+    min-width: fit-content;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-content {
+    padding: 1rem 1rem;
+  }
+  
+  .header-title {
+    font-size: 1.25rem;
+  }
+  
+  .header-content .flex {
+    flex-direction: column;
+  }
+  
+  .header-content .button {
+    width: 100%;
+  }
+}
+
+/* Header with Gradient Option (Optional Enhancement) */
+.header-gradient {
+  background: linear-gradient(to right, var(--primary-light), white);
+}
+
+/* Header Actions Alignment */
+.header-content > div:last-child {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+/* Ensure buttons in header are properly styled */
+.header .button {
+  white-space: nowrap;
+}
+
+/* Animation for header on scroll (optional) */
+@media (prefers-reduced-motion: no-preference) {
+  .header {
+    transition: box-shadow 0.2s ease;
+  }
+  
+  .header.scrolled {
+    box-shadow: var(--shadow-md);
+  }
+}

@@ -1,0 +1,252 @@
+
+.page-header {
+  margin-bottom: var(--spacing-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.page-header-content {
+  flex: 1;
+}
+
+.page-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 0 0 0.5rem 0;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.page-header p {
+  color: var(--gray-600);
+  font-size: 0.875rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.page-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+
+.audit-logs-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+
+.audit-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.audit-stat-card {
+  background-color: white;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.audit-stat-label {
+  font-size: 0.8125rem;
+  color: var(--gray-600);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.audit-stat-value {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  line-height: 1;
+}
+
+.audit-logs-empty {
+  background-color: white;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: 4rem 2rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.audit-logs-empty-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.audit-logs-empty h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--gray-900);
+  margin: 0 0 0.5rem 0;
+}
+
+.audit-logs-empty p {
+  font-size: 0.9375rem;
+  color: var(--gray-600);
+  margin: 0;
+}
+
+.audit-logs-loading {
+  background-color: white;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: 4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.audit-logs-loading-text {
+  font-size: 0.9375rem;
+  color: var(--gray-600);
+}
+
+.button svg.rotating {
+  animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.audit-logs-error {
+  background-color: var(--danger-light);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.audit-logs-error-icon {
+  color: var(--danger);
+  flex-shrink: 0;
+}
+
+.audit-logs-error-content h4 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--danger);
+  margin: 0 0 0.25rem 0;
+}
+
+.audit-logs-error-content p {
+  font-size: 0.875rem;
+  color: var(--gray-700);
+  margin: 0;
+}
+
+
+.pagination-container {
+  margin-top: var(--spacing-lg);
+}
+
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+  }
+  
+  .page-header h2 {
+    font-size: 1.25rem;
+  }
+  
+  .page-header-actions {
+    width: 100%;
+  }
+  
+  .page-header-actions .button {
+    flex: 1;
+  }
+  
+  .audit-stats {
+    grid-template-columns: 1fr;
+  }
+  
+  .audit-logs-empty,
+  .audit-logs-loading {
+    padding: 3rem 1.5rem;
+  }
+  
+  .audit-logs-empty-icon {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-header h2 {
+    font-size: 1.125rem;
+  }
+  
+  .page-header p {
+    font-size: 0.8125rem;
+  }
+  
+  .audit-logs-empty,
+  .audit-logs-loading {
+    padding: 2rem 1rem;
+  }
+  
+  .audit-stat-card {
+    padding: 1rem;
+  }
+  
+  .audit-stat-value {
+    font-size: 1.5rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .audit-logs-container > * {
+    animation: fadeInUp 0.3s ease-out;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media print {
+  .page-header-actions {
+    display: none;
+  }
+  
+  .pagination-container {
+    display: none;
+  }
+  
+  .audit-logs-container {
+    gap: 1rem;
+  }
+}

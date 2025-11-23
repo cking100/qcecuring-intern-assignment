@@ -1,0 +1,213 @@
+/* Global App Layout */
+.app {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--gray-50);
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 250px; /* Sidebar width */
+  min-height: 100vh;
+}
+
+/* Page Content Container */
+.page-content {
+  flex: 1;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Responsive Layout */
+@media (max-width: 1024px) {
+  .main-content {
+    margin-left: 200px; /* Narrower sidebar on tablets */
+  }
+  
+  .page-content {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0; /* Remove sidebar margin on mobile */
+  }
+  
+  .page-content {
+    padding: 1rem;
+  }
+}
+
+/* Smooth Transitions */
+@media (prefers-reduced-motion: no-preference) {
+  .main-content {
+    transition: margin-left 0.3s ease;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .app {
+    display: block;
+  }
+  
+  .main-content {
+    margin-left: 0;
+  }
+  
+  .page-content {
+    max-width: 100%;
+    padding: 0;
+  }
+}
+
+/* Scrollbar Styling for Main Content */
+.main-content::-webkit-scrollbar {
+  width: 10px;
+}
+
+.main-content::-webkit-scrollbar-track {
+  background: var(--gray-100);
+}
+
+.main-content::-webkit-scrollbar-thumb {
+  background: var(--gray-300);
+  border-radius: var(--radius-sm);
+}
+
+.main-content::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-400);
+}
+
+/* Content Grid for Multiple Sections (Optional) */
+.page-content-grid {
+  display: grid;
+  gap: var(--spacing-lg);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+  .page-content-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Content Stack for Single Column (Optional) */
+.page-content-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+/* Loading State for Page Content */
+.page-content-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+/* Error State for Page Content */
+.page-content-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  text-align: center;
+  color: var(--gray-600);
+}
+
+.page-content-error-icon {
+  font-size: 3rem;
+  margin-bottom: var(--spacing-md);
+  opacity: 0.5;
+}
+
+.page-content-error-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--gray-900);
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+.page-content-error-message {
+  font-size: 0.9375rem;
+  color: var(--gray-600);
+  margin: 0;
+}
+
+/* Accessibility - Focus Skip Link */
+.skip-to-content {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--primary);
+  color: white;
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  z-index: 100;
+}
+
+.skip-to-content:focus {
+  top: 0.5rem;
+  left: 0.5rem;
+}
+
+/* Mobile Menu Overlay (for when sidebar is toggled) */
+.mobile-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 45;
+  backdrop-filter: blur(2px);
+}
+
+.mobile-overlay.active {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .mobile-overlay {
+    display: none;
+  }
+  
+  .mobile-overlay.active {
+    display: block;
+  }
+}
+
+/* Main Content with Sidebar Expanded State */
+.app.sidebar-expanded .main-content {
+  margin-left: 250px;
+}
+
+.app.sidebar-collapsed .main-content {
+  margin-left: 64px; /* Collapsed sidebar width */
+}
+
+/* Smooth content transitions */
+@media (prefers-reduced-motion: no-preference) {
+  .page-content > * {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
